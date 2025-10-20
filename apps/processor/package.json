@@ -1,0 +1,25 @@
+{
+    "name": "processor",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "ts-node src/index.ts",
+        "build": "tsc -p tsconfig.json",
+        "start": "node dist/index.js",
+        "prisma:prepare": "rm -rf prisma && mkdir -p prisma && cp ../apis/prisma/schema.prisma prisma/schema.prisma",
+        "prisma:generate": "npm run prisma:prepare && prisma generate",
+        "postinstall": "npm run prisma:generate || true"
+    },
+    "dependencies": {
+        "@prisma/client": "^6.17.1",
+        "amqplib": "^0.10.3",
+        "execa": "^9.4.0",
+        "p-retry": "^6.2.0"
+    },
+    "devDependencies": {
+        "@types/amqplib": "^0.10.7",
+        "prisma": "^6.17.1",
+        "ts-node": "^10.9.2",
+        "typescript": "5.9.2"
+    }
+}

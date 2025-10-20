@@ -1,0 +1,82 @@
+// Prisma schema for Video Content Platform
+// Database: PostgreSQL
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model User {
+    id        String    @id @default(uuid())
+    email     String    @unique
+    password  String
+    name      String?
+    createdAt DateTime  @default(now())
+    updatedAt DateTime  @updatedAt
+    videos    Video[]
+    comments  Comment[]
+    likes     Like[]
+}
+
+model Video {
+    id             String          @id @default(uuid())
+    ownerId        String
+    owner          User            @relation(fields: [ownerId], references: [id])
+    title          String
+    description    String?
+    filename       String
+    size           Int
+    mimeType       String
+    status         VideoStatus     @default(PENDING)
+    processingStep ProcessingStep?
+    thumbnailUrl   String?
+    hlsPath        String?
+    isPublic       Boolean         @default(true)
+    views          Int             @default(0)
+    createdAt      DateTime        @default(now())
+    updatedAt      DateTime        @updatedAt
+    comments       Comment[]
+    likes          Like[]
+
+    @@index([title])
+}
+
+enum VideoStatus {
+    PENDING
+    PROCESSING
+    READY
+    FAILED
+}
+
+enum ProcessingStep {
+    VALIDATING
+    TRANSCODING
+    METADATA
+}
+
+model Comment {
+    id        String   @id @default(uuid())
+    videoId   String
+    authorId  String
+    content   String
+    createdAt DateTime @default(now())
+
+    video  Video @relation(fields: [videoId], references: [id])
+    author User  @relation(fields: [authorId], references: [id])
+}
+
+model Like {
+    id        String   @id @default(uuid())
+    videoId   String
+    userId    String
+    createdAt DateTime @default(now())
+
+    video Video @relation(fields: [videoId], references: [id])
+    user  User  @relation(fields: [userId], references: [id])
+
+    @@unique([videoId, userId])
+}

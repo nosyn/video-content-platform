@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vcp-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vcp-web
+  template:
+    metadata:
+      labels:
+        app: vcp-web
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/yourorg/vcp-web:latest
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: '100m'
+              memory: '128Mi'
+            limits:
+              cpu: '500m'
+              memory: '256Mi'
+          env:
+            - name: NEXT_PUBLIC_API_BASE
+              value: http://vcp-apis
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vcp-web
+spec:
+  selector:
+    app: vcp-web
+  ports:
+    - port: 80
+      targetPort: 3000
+  type: LoadBalancer

@@ -1,0 +1,43 @@
+/* globals.css */
+
+/* Import all Tailwind layers */
+@import 'tailwindcss';
+
+/* Extend (don’t override!) Tailwind's default theme */
+@theme extend {
+  /* Example custom design tokens */
+  --header-height: 128px;
+  --footer-height: 64px;
+  --container-max-width: 1280px;
+
+  /* Optional: custom color variables */
+  --color-primary: oklch(70% 0.2 240); /* bluish */
+  --color-secondary: oklch(65% 0.15 180);
+}
+
+/* Base global styles (optional) */
+html,
+body {
+  @apply bg-white text-gray-900 antialiased;
+}
+
+a {
+  @apply text-blue-600 hover:text-blue-800;
+}
+
+button {
+  @apply cursor-pointer rounded-md px-3 py-2 font-medium transition;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-semibold text-gray-900;
+}
+
+* {
+  @apply box-border;
+}

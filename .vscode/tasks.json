@@ -1,0 +1,32 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Typecheck monorepo",
+			"type": "shell",
+			"command": "npm run check-types",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Typecheck monorepo",
+			"type": "shell",
+			"command": "npm run check-types",
+			"args": [],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Typecheck monorepo",
+			"type": "shell",
+			"command": "npm run check-types",
+			"args": [],
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

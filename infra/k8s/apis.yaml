@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vcp-apis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vcp-apis
+  template:
+    metadata:
+      labels:
+        app: vcp-apis
+    spec:
+      containers:
+        - name: apis
+          image: ghcr.io/yourorg/vcp-apis:latest
+          ports:
+            - containerPort: 4000
+          resources:
+            requests:
+              cpu: '100m'
+              memory: '256Mi'
+            limits:
+              cpu: '500m'
+              memory: '512Mi'
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: vcp-secrets
+                  key: DATABASE_URL
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: vcp-secrets
+                  key: JWT_SECRET
+          volumeMounts:
+            - name: videos
+              mountPath: /app/apps/apis/storage
+      volumes:
+        - name: videos
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vcp-apis
+spec:
+  selector:
+    app: vcp-apis
+  ports:
+    - port: 80
+      targetPort: 4000

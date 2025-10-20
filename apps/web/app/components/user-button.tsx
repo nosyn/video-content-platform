@@ -34,7 +34,7 @@ export const UserButton = () => {
         {ready ? (token ? (email ?? 'Account') : 'Sign in') : '…'}
       </button>
       {open && (
-        <div className='absolute right-0 mt-2 w-48 rounded-md border bg-background shadow-md p-2 grid gap-1 z-50'>
+        <div className='absolute right-0 mt-2 w-48 rounded-md border bg-slate-400 shadow-md p-2 grid gap-1 z-50'>
           {token ? (
             <>
               <div className='px-2 py-1 text-sm text-muted-foreground truncate'>
